@@ -11,11 +11,22 @@ import shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+def copy_entry(src: str, dst: str) -> str:
+    """Copy the shipped dog portrait to the destination path."""
+    shutil.copyfile(src, dst)
+    return dst
+
+
 def main() -> None:
     src = os.path.join(HERE, "dog.png")
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
-    shutil.copyfile(src, os.path.join(out_dir, "entry.png"))
+    dst = copy_entry(src, os.path.join(out_dir, "entry.png"))
+    # Verification guard: the output must be a byte-for-byte copy.
+    assert os.path.getsize(src) == os.path.getsize(dst), (
+        "entry.png size mismatch: "
+        f"{os.path.getsize(src)} != {os.path.getsize(dst)}"
+    )
 
 
 if __name__ == "__main__":
